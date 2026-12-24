@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('grns', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->string('reference_number',20)->unique();
+            $table->string('reference_number', 20)->unique();
             $table->foreignUlid('warehouse_id')->references('id')->on('warehouses')->restrictOnDelete();
-            $table->enum('status',['accepted','pending','rejected'])->default('pending');
+            $table->enum('status', ['accepted', 'pending', 'rejected'])->default('pending');
             $table->text('note')->nullable();
             $table->foreignUlid('created_by')->references('id')->on('users')->restrictOnDelete();
             $table->timestamps();

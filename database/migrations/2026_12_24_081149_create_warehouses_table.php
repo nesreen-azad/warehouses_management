@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('warehouses', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->string('name',80);
-            $table->string('code',25);
+            $table->string('name', 80);
+            $table->string('code', 25);
             $table->boolean('is_active')->default(false);
-            $table->string('lat',10);
-            $table->string('lng',10);
+            $table->string('lat', 10);
+            $table->string('lng', 10);
             $table->timestamps();
         });
     }

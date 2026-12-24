@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignUlid('product_id')->references('id')->on('products')->restrictOnDelete();
             $table->foreignUlid('unit_id')->references('id')->on('measurement_units')->restrictOnDelete();
             $table->float('qty');
-            $table->decimal('price',16,3);
+            $table->decimal('price', 16, 3);
             $table->foreignUlid('issue_id')->references('id')->on('stock_issues')->restrictOnDelete();
         });
     }

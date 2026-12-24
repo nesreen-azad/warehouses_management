@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('availible_sku', function (Blueprint $table) {
-            $table->string('sku',9)->unique();
+            $table->string('sku', 9)->unique();
         });
     }
 

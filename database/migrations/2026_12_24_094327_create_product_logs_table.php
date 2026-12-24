@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('product_logs', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->foreignUlid('product_id')->references('id')->on('products')->restrictOnDelete();
-            $table->enum('type',['create','update','delete'])->default('create');
+            $table->enum('type', ['create', 'update', 'delete'])->default('create');
             $table->json('old_values');
             $table->json('new_values');
             $table->foreignUlid('user_id')->references('id')->on('users')->restrictOnDelete();

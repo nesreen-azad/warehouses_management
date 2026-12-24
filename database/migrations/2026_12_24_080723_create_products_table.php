@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->string('name',100);
-            $table->string('sku',9)->unique();
+            $table->string('name', 100);
+            $table->string('sku', 9)->unique();
             $table->text('description')->nullable();
             $table->foreignUlid('category_id')->references('id')->on('categories')->restrictOnDelete();
             $table->unsignedMediumInteger('minimum_stock');
             $table->boolean('is_active')->default(false);
             $table->foreignUlid('unit_id')->references('id')->on('measurement_units')->restrictOnDelete();
-            $table->decimal('sale_price',13,2);
+            $table->decimal('sale_price', 13, 2);
             $table->timestamps();
         });
     }
