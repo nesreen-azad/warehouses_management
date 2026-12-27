@@ -16,7 +16,6 @@ return new class extends Migration
         Schema::create('measurement_units', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->string('name', 40);
-            $table->unsignedInteger('conversion_factor');
             $table->string('unit', 10);
         });
     }

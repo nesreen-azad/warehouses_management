@@ -17,6 +17,7 @@ return new class extends Migration
             $table->ulid('id')->primary();
             $table->foreignUlid('product_id')->references('id')->on('products')->restrictOnDelete();
             $table->foreignUlid('unit_id')->references('id')->on('measurement_units')->restrictOnDelete();
+            $table->unsignedInteger('conversion_factor')->default(1);
             $table->boolean('is_sellable')->default(false);
         });
     }
