@@ -12,6 +12,4 @@ use Illuminate\Database\Eloquent\Model;
     'name',
 ])]
 #[WithoutTimestamps]
-final class AvailableSku extends Model
-{
-}
+final class AvailableSku extends Model {}

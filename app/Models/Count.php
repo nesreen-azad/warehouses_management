@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[WithoutIncrementing]
-#[Guarded(['id','reference_number','created_by'])]
+#[Guarded(['id', 'reference_number', 'created_by'])]
 final class Count extends Model
 {
     use HasUlids;
