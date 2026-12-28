@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('stock_transfers', function (Blueprint $table) {
+        Schema::create('stock_transfers', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->string('reference_number', 20)->unique();
             $table->foreignUlid('from_warehouse_id')->references('id')->on('warehouses')->restrictOnDelete();

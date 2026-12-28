@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('categories', function (Blueprint $table) {
+        Schema::create('categories', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->string('name', 100);
             $table->foreignUlid('parent_id')->references('id')->on('categories')->restrictOnDelete();

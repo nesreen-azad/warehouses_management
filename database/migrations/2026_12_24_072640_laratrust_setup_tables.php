@@ -14,7 +14,7 @@ return new class extends Migration
     public function up(): void
     {
         // Create table for storing roles
-        Schema::create('roles', function (Blueprint $table) {
+        Schema::create('roles', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->string('name', 50)->unique();
             $table->string('display_name', 80)->nullable();
@@ -23,7 +23,7 @@ return new class extends Migration
         });
 
         // Create table for storing permissions
-        Schema::create('permissions', function (Blueprint $table) {
+        Schema::create('permissions', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->string('name', 50)->unique();
             $table->string('display_name', 80)->nullable();
@@ -32,7 +32,7 @@ return new class extends Migration
         });
 
         // Create table for associating roles to users and teams (Many To Many Polymorphic)
-        Schema::create('role_user', function (Blueprint $table) {
+        Schema::create('role_user', function (Blueprint $table): void {
             $table->foreignUlid('role_id')->references('id')->on('roles')
                 ->onUpdate('cascade')->onDelete('cascade');
             $table->foreignUlid('user_id')->references('id')->on('users')
@@ -43,7 +43,7 @@ return new class extends Migration
         });
 
         // Create table for associating permissions to users (Many To Many Polymorphic)
-        Schema::create('permission_user', function (Blueprint $table) {
+        Schema::create('permission_user', function (Blueprint $table): void {
             $table->foreignUlid('permission_id')->references('id')->on('permissions')
                 ->onUpdate('cascade')->onDelete('cascade');
             $table->foreignUlid('user_id')->references('id')->on('users')
@@ -54,7 +54,7 @@ return new class extends Migration
         });
 
         // Create table for associating permissions to roles (Many-to-Many)
-        Schema::create('permission_role', function (Blueprint $table) {
+        Schema::create('permission_role', function (Blueprint $table): void {
             $table->foreignUlid('permission_id')->references('id')->on('permissions')
                 ->onUpdate('cascade')->onDelete('cascade');
             $table->foreignUlid('role_id')->references('id')->on('roles')

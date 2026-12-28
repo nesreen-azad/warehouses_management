@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('role_user', function (Blueprint $table) {
+        Schema::table('role_user', function (Blueprint $table): void {
             $table->foreignUlid('warehouse_id')->references('id')->on('warehouses')->restrictOnDelete();
         });
     }
@@ -23,7 +23,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('role_user', function (Blueprint $table) {
+        Schema::table('role_user', function (Blueprint $table): void {
             //
         });
     }

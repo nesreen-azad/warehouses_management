@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('measurement_units', function (Blueprint $table) {
+        Schema::create('measurement_units', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->string('name', 40);
             $table->string('unit', 10);

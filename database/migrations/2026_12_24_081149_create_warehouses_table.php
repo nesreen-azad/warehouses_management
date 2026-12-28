@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('warehouses', function (Blueprint $table) {
+        Schema::create('warehouses', function (Blueprint $table): void {
             $table->ulid('id')->primary();
             $table->string('name', 80);
             $table->string('code', 25);

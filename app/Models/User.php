@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Attributes\WithoutIncrementing;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -18,13 +19,13 @@ use Override;
 
 #[Fillable(['name', 'email', 'is_active', 'password'])]
 #[Hidden(['password'])]
+#[WithoutIncrementing]
 final class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, HasUlids,Notifiable;
-
-    public $incrementing = false;
-
+    use HasApiTokens;
+    use HasFactory;
+    use HasUlids;
+    use Notifiable;
     public $keyType = 'string';
 
     #[Override]
@@ -33,36 +34,57 @@ final class User extends Authenticatable
         return '';
     }
 
-    public function counts(): BelongsTo
+    /**
+     * @return HasMany<Count, $this>
+     */
+    public function counts(): HasMany
     {
-        return $this->belongsTo(Count::class, 'created_by');
+        return $this->hasMany(Count::class, 'created_by');
     }
 
-    public function transfers(): BelongsTo
+    /**
+     * @return HasMany<Transfer, $this>
+     */
+    public function transfers(): HasMany
     {
-        return $this->belongsTo(Transfer::class, 'created_by');
+        return $this->hasMany(Transfer::class, 'created_by');
     }
 
-    public function grns(): BelongsTo
+    /**
+     * @return HasMany<Grns, $this>
+     */
+    public function grns(): HasMany
     {
-        return $this->belongsTo(Grns::class, 'created_by');
+        return $this->hasMany(Grns::class, 'created_by');
     }
 
-    public function issues(): BelongsTo
+    /**
+     * @return HasMany<Issue, $this>
+     */
+    public function issues(): HasMany
     {
-        return $this->belongsTo(Issue::class, 'created_by');
+        return $this->hasMany(Issue::class, 'created_by');
     }
 
-    public function productLogs(): BelongsTo
+    /**
+     * @return HasMany<ProductLog, $this>
+     */
+    public function productLogs(): HasMany
     {
-        return $this->belongsTo(ProductLog::class, 'created_by');
+        return $this->hasMany(ProductLog::class, 'created_by');
     }
 
+    /**
+     * @return BelongsToMany<Permission, $this, Pivot>
+     */
     public function permissions(): BelongsToMany
     {
         return $this->belongsToMany(Permission::class);
     }
 
+    /**
+     * @return BelongsToMany<Role, $this, Pivot>
+     */
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class);
