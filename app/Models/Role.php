@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\WithoutIncrementing;
+use Illuminate\Database\Eloquent\Attributes\WithoutTimestamps;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
@@ -12,6 +13,7 @@ use Laratrust\Models\Role as RoleModel;
 use Override;
 
 #[WithoutIncrementing]
+#[WithoutTimestamps]
 final class Role extends RoleModel
 {
     use HasUlids;

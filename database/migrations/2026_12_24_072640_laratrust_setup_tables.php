@@ -19,7 +19,6 @@ return new class extends Migration
             $table->string('name', 50)->unique();
             $table->string('display_name', 80)->nullable();
             $table->string('description')->nullable();
-            $table->timestamps();
         });
 
         // Create table for storing permissions
@@ -28,7 +27,6 @@ return new class extends Migration
             $table->string('name', 50)->unique();
             $table->string('display_name', 80)->nullable();
             $table->string('description')->nullable();
-            $table->timestamps();
         });
 
         // Create table for associating roles to users and teams (Many To Many Polymorphic)
