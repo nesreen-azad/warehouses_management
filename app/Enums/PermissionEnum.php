@@ -44,4 +44,8 @@ enum PermissionEnum: string
 
     case AUDIT_VIEW = 'audit.view';
 
+    public static function values(): array
+    {
+        return array_column(self::cases(), 'value');
+    }
 }
