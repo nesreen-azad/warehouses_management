@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
+use Override;
 
 #[WithoutIncrementing]
 final class Warehouse extends Model
@@ -17,6 +18,12 @@ final class Warehouse extends Model
     use HasUlids;
 
     public $keyType = 'string';
+
+    #[Override]
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where('id', $value)->firstOrFail();
+    }
 
     /**
      * @return HasMany<Grns, $this>
@@ -72,5 +79,13 @@ final class Warehouse extends Model
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class);
+    }
+
+    /**
+     * @return BelongsToMany<User, $this, Pivot>
+     */
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class);
     }
 }
