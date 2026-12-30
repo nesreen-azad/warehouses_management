@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laratrust\Traits\HasRolesAndPermissions;
 use Laravel\Sanctum\HasApiTokens;
 use Override;
 
@@ -24,10 +25,17 @@ final class User extends Authenticatable
 {
     use HasApiTokens;
     use HasFactory;
+    use HasRolesAndPermissions;
     use HasUlids;
     use Notifiable;
 
     public $keyType = 'string';
+
+    #[Override]
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where('id', $value)->firstOrFail();
+    }
 
     #[Override]
     public function getRememberToken()
@@ -89,6 +97,14 @@ final class User extends Authenticatable
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class);
+    }
+
+    /**
+     * @return BelongsToMany<Warehouse, $this, Pivot>
+     */
+    public function warehouses(): BelongsToMany
+    {
+        return $this->belongsToMany(Warehouse::class);
     }
 
     /**
