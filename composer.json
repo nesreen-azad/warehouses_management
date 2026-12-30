@@ -10,6 +10,8 @@
         "laravel/framework": "^13.17",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
+        "lorisleiva/laravel-actions": "^2.13",
+        "owen-it/laravel-auditing": "^14.0",
         "santigarcor/laratrust": "^9.0",
         "spatie/laravel-query-builder": "^7.3"
     },
@@ -21,7 +23,8 @@
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "phpunit/phpunit": "^12.5.12",
-        "rector/rector": "^2.9"
+        "rector/rector": "^2.9",
+        "wulfheart/laravel-actions-ide-helper": "^0.11.1"
     },
     "autoload": {
         "psr-4": {
