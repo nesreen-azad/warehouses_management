@@ -22,6 +22,12 @@ final class Role extends RoleModel
 
     public $guarded = [];
 
+    #[Override]
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where('id', $value)->firstOrFail();
+    }
+
     /**
      * @return BelongsToMany<Warehouse, $this, Pivot>
      */
